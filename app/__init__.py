@@ -1,0 +1,2 @@
+"""FUNDISAFI application package."""
+

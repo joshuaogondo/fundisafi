@@ -1,0 +1,17 @@
+.env
+.env.*
+.git/
+.venv/
+venv/
+env/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.db
+*.sqlite*
+*.log
+logs/
+pgdata/
+postgres-data/
+.postgres-data/
+node_modules/

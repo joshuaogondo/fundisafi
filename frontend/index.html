@@ -1,0 +1,1339 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1e40af">
+    <meta
+      name="description"
+      content="Find trusted local fundis for home and business repairs across Kenya."
+    >
+    <title>FUNDISAFI | Trusted local fundis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            boxShadow: {
+              soft: "0 18px 55px rgba(15, 23, 42, .10)"
+            }
+          }
+        }
+      };
+    </script>
+    <style>
+      :root { color-scheme: light; }
+      body { background: #f8fafc; color: #0f172a; }
+      button, input, select, textarea { font: inherit; }
+      button:focus-visible, a:focus-visible, input:focus-visible,
+      select:focus-visible, textarea:focus-visible {
+        outline: 3px solid rgba(29, 78, 216, .5);
+        outline-offset: 2px;
+      }
+      dialog {
+        border: 0;
+        border-radius: 1.25rem;
+        color: #0f172a;
+        max-height: min(90vh, 850px);
+        max-width: min(94vw, 560px);
+        padding: 0;
+        width: 100%;
+      }
+      dialog::backdrop { background: rgba(15, 23, 42, .58); backdrop-filter: blur(3px); }
+      .hero-grid {
+        background-image: radial-gradient(rgba(255,255,255,.19) 1px, transparent 1px);
+        background-size: 22px 22px;
+      }
+      .line-clamp-3 {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        overflow: hidden;
+      }
+      .star-button { transition: transform .12s ease, color .12s ease; }
+      .star-button:hover { transform: translateY(-2px); }
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
+    <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+        <a href="/" class="flex shrink-0 items-center gap-2.5" aria-label="FUNDISAFI home">
+          <span class="grid h-10 w-10 place-items-center rounded-2xl bg-blue-800 text-white shadow-sm">
+            <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" aria-hidden="true">
+              <path d="M4.5 13.5 9 18l10.5-11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M5 6.5h5M4.5 10h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity=".8"/>
+            </svg>
+          </span>
+          <span>
+            <span class="block text-lg font-black tracking-tight text-blue-800">FUNDISAFI</span>
+            <span class="hidden text-[10px] font-semibold uppercase tracking-[.18em] text-slate-500 sm:block">Trusted hands, nearby</span>
+          </span>
+        </a>
+
+        <nav class="flex items-center gap-1 sm:gap-2" aria-label="Main navigation">
+          <button id="browseTab" class="rounded-full bg-blue-800 px-3 py-2 text-sm font-bold text-white sm:px-4" type="button">Find a fundi</button>
+          <button id="dashboardTab" class="hidden rounded-full px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100 sm:px-4" type="button">Dashboard</button>
+          <button id="loginButton" class="rounded-full bg-blue-800 px-4 py-2 text-sm font-bold text-white shadow-sm hover:bg-blue-900" type="button">Sign in</button>
+          <div id="accountMenu" class="hidden items-center gap-2">
+            <span id="accountName" class="hidden max-w-32 truncate text-sm font-semibold text-slate-700 sm:inline"></span>
+            <button id="logoutButton" class="rounded-full border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50" type="button">Sign out</button>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section id="browseView">
+        <div class="relative isolate overflow-hidden bg-slate-900 text-white">
+          <div class="hero-grid absolute inset-0 -z-10 opacity-60"></div>
+          <div class="absolute -right-20 -top-32 -z-10 h-96 w-96 rounded-full bg-blue-400/20 blur-3xl"></div>
+          <div class="mx-auto grid max-w-7xl gap-10 px-4 pb-14 pt-12 sm:px-6 sm:pb-20 sm:pt-16 lg:grid-cols-[1.1fr_.9fr] lg:items-center lg:px-8 lg:py-20">
+            <div>
+              <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-bold tracking-wide text-slate-100">
+                <span class="h-2 w-2 rounded-full bg-amber-400"></span>
+                LOCAL SKILLS. REAL TRUST.
+              </div>
+              <h1 class="max-w-2xl text-4xl font-black leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+                Find the right hands for the job.
+              </h1>
+              <p class="mt-5 max-w-xl text-base leading-7 text-slate-100/85 sm:text-lg">
+                Discover skilled local fundis, compare their services, and request help with confidence.
+              </p>
+              <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-semibold text-slate-100/90">
+                <span class="flex items-center gap-2"><span class="text-amber-400">✓</span> Verified profiles</span>
+                <span class="flex items-center gap-2"><span class="text-amber-400">✓</span> Ratings from customers</span>
+                <span class="flex items-center gap-2"><span class="text-amber-400">✓</span> Across your neighbourhood</span>
+              </div>
+            </div>
+            <div class="rounded-3xl border border-white/15 bg-white p-4 text-slate-900 shadow-2xl sm:p-6">
+              <div class="mb-4">
+                <p class="text-xs font-bold uppercase tracking-[.16em] text-blue-800">Find local help</p>
+                <h2 class="mt-1 text-xl font-extrabold tracking-tight sm:text-2xl">What do you need done?</h2>
+              </div>
+              <form id="searchForm" class="grid gap-3 sm:grid-cols-2">
+                <label class="sm:col-span-2">
+                  <span class="mb-1.5 block text-xs font-bold text-slate-600">Skill or service</span>
+                  <select id="skillFilter" class="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-slate-800">
+                    <option value="">All skills</option>
+                  </select>
+                </label>
+                <label>
+                  <span class="mb-1.5 block text-xs font-bold text-slate-600">County</span>
+                  <input id="countyFilter" list="countyOptions" placeholder="e.g. Nairobi" class="w-full rounded-xl border border-slate-200 px-3.5 py-3 text-sm text-slate-800 placeholder:text-slate-400">
+                  <datalist id="countyOptions">
+                    <option value="Nairobi"></option><option value="Kiambu"></option>
+                    <option value="Mombasa"></option><option value="Nakuru"></option>
+                    <option value="Kisumu"></option><option value="Machakos"></option>
+                    <option value="Uasin Gishu"></option><option value="Kajiado"></option>
+                    <option value="Meru"></option><option value="Nyeri"></option>
+                  </datalist>
+                </label>
+                <label>
+                  <span class="mb-1.5 block text-xs font-bold text-slate-600">Sub-county</span>
+                  <input id="subCountyFilter" placeholder="e.g. Westlands" class="w-full rounded-xl border border-slate-200 px-3.5 py-3 text-sm text-slate-800 placeholder:text-slate-400">
+                </label>
+                <button class="mt-1 inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-5 py-3.5 text-sm font-extrabold text-amber-950 shadow-lg shadow-slate-900/10 transition hover:bg-amber-600 sm:col-span-2" type="submit">
+                  <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="2"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  Search fundis
+                </button>
+              </form>
+              <p id="searchError" class="mt-3 hidden text-sm font-medium text-red-600" role="alert"></p>
+            </div>
+          </div>
+        </div>
+
+        <section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8" aria-labelledby="resultsHeading">
+          <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[.18em] text-blue-800">Good people. Great work.</p>
+              <h2 id="resultsHeading" class="mt-1 text-2xl font-black tracking-tight text-slate-900 sm:text-3xl">Fundis near you</h2>
+            </div>
+            <p id="resultsCount" class="text-sm font-medium text-slate-500" aria-live="polite"></p>
+          </div>
+          <div id="loadingState" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="h-64 animate-pulse rounded-3xl bg-slate-200"></div>
+            <div class="hidden h-64 animate-pulse rounded-3xl bg-slate-200 sm:block"></div>
+            <div class="hidden h-64 animate-pulse rounded-3xl bg-slate-200 lg:block"></div>
+          </div>
+          <div id="fundiGrid" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+          <div id="emptyState" class="hidden rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
+            <div class="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-slate-100 text-2xl text-blue-800">⌕</div>
+            <h3 class="mt-4 text-lg font-extrabold text-slate-800">No fundis found for those filters</h3>
+            <p class="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-500">Try another skill or location. New skilled professionals are joining FUNDISAFI.</p>
+            <button id="clearSearch" class="mt-5 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-blue-800 hover:bg-slate-100" type="button">Clear filters</button>
+          </div>
+          <p id="browseError" class="hidden rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-800" role="alert"></p>
+        </section>
+      </section>
+
+      <section id="dashboardView" class="mx-auto hidden min-h-[70vh] max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8" aria-labelledby="dashboardHeading">
+        <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[.18em] text-blue-800">Your FUNDISAFI</p>
+            <h1 id="dashboardHeading" class="mt-1 text-3xl font-black tracking-tight text-slate-900">My dashboard</h1>
+            <p id="dashboardSubtitle" class="mt-2 text-sm text-slate-500"></p>
+          </div>
+          <button id="refreshDashboard" class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 shadow-sm hover:bg-slate-50" type="button">Refresh</button>
+        </div>
+        <div id="dashboardError" class="mb-5 hidden rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-800" role="alert"></div>
+        <div id="dashboardContent"></div>
+      </section>
+    </main>
+
+    <footer class="border-t border-slate-200 bg-white">
+      <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+        <span class="font-black tracking-wide text-blue-800">FUNDISAFI</span>
+        <span>Skilled local work, built on trust. Made for Kenya.</span>
+      </div>
+    </footer>
+
+    <dialog id="authDialog" aria-labelledby="authTitle">
+      <div class="p-5 sm:p-7">
+        <div class="mb-5 flex items-start justify-between gap-4">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[.16em] text-blue-800">Welcome to FUNDISAFI</p>
+            <h2 id="authTitle" class="mt-1 text-2xl font-black text-slate-900">Sign in with your phone</h2>
+            <p class="mt-1 text-sm text-slate-500">We’ll send a one-time verification code.</p>
+          </div>
+          <button class="grid h-9 w-9 shrink-0 place-items-center rounded-full text-2xl leading-none text-slate-400 hover:bg-slate-100 hover:text-slate-700" data-close="authDialog" type="button" aria-label="Close dialog">&times;</button>
+        </div>
+        <div id="authError" class="mb-4 hidden rounded-xl border border-red-200 bg-red-50 p-3 text-sm font-medium text-red-800" role="alert"></div>
+        <form id="phoneForm" class="space-y-4">
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-bold text-slate-700">Kenyan phone number</span>
+            <input id="authPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0712 345 678" required class="w-full rounded-xl border border-slate-200 px-4 py-3.5 text-base" aria-describedby="phoneHelp">
+            <span id="phoneHelp" class="mt-1.5 block text-xs text-slate-500">Use a number beginning 07, 01, or +254.</span>
+          </label>
+          <button id="sendOtpButton" class="w-full rounded-xl bg-blue-800 px-4 py-3.5 text-sm font-extrabold text-white hover:bg-blue-900 disabled:cursor-wait disabled:opacity-60" type="submit">Send verification code</button>
+        </form>
+        <form id="otpForm" class="hidden space-y-4">
+          <p class="rounded-xl bg-slate-100 p-3 text-sm text-slate-700">Code sent to <strong id="otpPhoneLabel"></strong></p>
+          <p id="devCodeHint" class="hidden rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm font-semibold text-amber-900"></p>
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-bold text-slate-700">6-digit code</span>
+            <input id="otpCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="000000" required class="w-full rounded-xl border border-slate-200 px-4 py-3.5 text-center text-2xl font-black tracking-[.35em]">
+          </label>
+          <button id="verifyOtpButton" class="w-full rounded-xl bg-blue-800 px-4 py-3.5 text-sm font-extrabold text-white hover:bg-blue-900 disabled:cursor-wait disabled:opacity-60" type="submit">Verify phone</button>
+          <button id="backToPhone" class="w-full rounded-xl px-4 py-2 text-sm font-bold text-slate-500 hover:bg-slate-50" type="button">Use a different number</button>
+        </form>
+        <form id="registerForm" class="hidden space-y-4">
+          <p class="rounded-xl bg-blue-50 p-3 text-sm font-medium text-blue-800">Phone verified. Finish setting up your account.</p>
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-bold text-slate-700">Full name</span>
+            <input id="registerName" autocomplete="name" required maxlength="120" class="w-full rounded-xl border border-slate-200 px-4 py-3">
+          </label>
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-bold text-slate-700">I’m joining as</span>
+            <select id="registerRole" class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3">
+              <option value="customer">Customer — I’m looking for a fundi</option>
+              <option value="fundi">Fundi — I offer skilled services</option>
+            </select>
+          </label>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <label>
+              <span class="mb-1.5 block text-sm font-bold text-slate-700">County</span>
+              <input id="registerCounty" list="countyOptions" maxlength="100" placeholder="Nairobi" class="w-full rounded-xl border border-slate-200 px-3.5 py-3">
+            </label>
+            <label>
+              <span class="mb-1.5 block text-sm font-bold text-slate-700">Sub-county</span>
+              <input id="registerSubCounty" maxlength="100" placeholder="Westlands" class="w-full rounded-xl border border-slate-200 px-3.5 py-3">
+            </label>
+          </div>
+          <button id="registerButton" class="w-full rounded-xl bg-blue-800 px-4 py-3.5 text-sm font-extrabold text-white hover:bg-blue-900 disabled:cursor-wait disabled:opacity-60" type="submit">Create account</button>
+        </form>
+        <p class="mt-5 text-center text-[11px] leading-5 text-slate-400">By continuing, you agree to use FUNDISAFI respectfully and honestly.</p>
+      </div>
+    </dialog>
+
+    <dialog id="bookingDialog" aria-labelledby="bookingTitle">
+      <div class="p-5 sm:p-7">
+        <div class="mb-5 flex items-start justify-between gap-4">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[.16em] text-blue-800">Request a service</p>
+            <h2 id="bookingTitle" class="mt-1 text-2xl font-black text-slate-900">Book a fundi</h2>
+            <p id="bookingFundiName" class="mt-1 text-sm text-slate-500"></p>
+          </div>
+          <button class="grid h-9 w-9 shrink-0 place-items-center rounded-full text-2xl leading-none text-slate-400 hover:bg-slate-100 hover:text-slate-700" data-close="bookingDialog" type="button" aria-label="Close dialog">&times;</button>
+        </div>
+        <div id="bookingError" class="mb-4 hidden rounded-xl border border-red-200 bg-red-50 p-3 text-sm font-medium text-red-800" role="alert"></div>
+        <form id="bookingForm" class="space-y-4">
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-bold text-slate-700">Job title</span>
+            <input id="jobTitle" maxlength="150" required placeholder="e.g. Fix leaking kitchen sink" class="w-full rounded-xl border border-slate-200 px-4 py-3">
+          </label>
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-bold text-slate-700">What needs to be done?</span>
+            <textarea id="jobDescription" rows="3" required placeholder="Share a few details so the fundi knows what to expect." class="w-full resize-y rounded-xl border border-slate-200 px-4 py-3"></textarea>
+          </label>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <label>
+              <span class="mb-1.5 block text-sm font-bold text-slate-700">County</span>
+              <input id="jobCounty" list="countyOptions" maxlength="100" class="w-full rounded-xl border border-slate-200 px-3.5 py-3">
+            </label>
+            <label>
+              <span class="mb-1.5 block text-sm font-bold text-slate-700">Sub-county</span>
+              <input id="jobSubCounty" maxlength="100" class="w-full rounded-xl border border-slate-200 px-3.5 py-3">
+            </label>
+          </div>
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-bold text-slate-700">Proposed budget <span class="font-normal text-slate-400">(optional, KES)</span></span>
+            <input id="jobBudget" type="number" min="0" step="0.01" placeholder="e.g. 2500" class="w-full rounded-xl border border-slate-200 px-4 py-3">
+          </label>
+          <button id="bookSubmit" class="w-full rounded-xl bg-blue-800 px-4 py-3.5 text-sm font-extrabold text-white hover:bg-blue-900 disabled:cursor-wait disabled:opacity-60" type="submit">Send job request</button>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog id="paymentDialog" aria-labelledby="paymentTitle">
+      <div class="p-5 sm:p-7">
+        <div class="mb-5 flex items-start justify-between gap-4">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[.16em] text-blue-800">Secure job payment</p>
+            <h2 id="paymentTitle" class="mt-1 text-2xl font-black text-slate-900">Pay via M-Pesa</h2>
+            <p id="paymentJobLabel" class="mt-1 text-sm text-slate-500"></p>
+          </div>
+          <button class="grid h-9 w-9 shrink-0 place-items-center rounded-full text-2xl leading-none text-slate-400 hover:bg-slate-100 hover:text-slate-700" data-close="paymentDialog" type="button" aria-label="Close dialog">&times;</button>
+        </div>
+        <div class="mb-4 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950">
+          An M-Pesa prompt will be requested for this number. In local mock mode, no real prompt or charge is made; use the dashboard confirmation control to test the flow.
+          <span id="paymentAmount" class="mt-1 block font-extrabold"></span>
+        </div>
+        <div id="paymentError" class="mb-4 hidden rounded-xl border border-red-200 bg-red-50 p-3 text-sm font-medium text-red-800" role="alert"></div>
+        <form id="paymentForm" class="space-y-4">
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-bold text-slate-700">M-Pesa phone number</span>
+            <input id="paymentPhone" name="phone_number" type="tel" inputmode="numeric" autocomplete="tel" required pattern="254[17][0-9]{8}" title="Enter a Kenyan number such as 254712345678" placeholder="254712345678" class="w-full rounded-xl border border-slate-200 px-4 py-3">
+            <span class="mt-1.5 block text-xs text-slate-500">Use the international format, for example 254712345678.</span>
+          </label>
+          <button id="paymentSubmit" class="w-full rounded-xl bg-blue-800 px-4 py-3.5 text-sm font-extrabold text-white hover:bg-blue-900 disabled:cursor-wait disabled:opacity-60" type="submit">Continue to M-Pesa</button>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog id="reviewDialog" aria-labelledby="reviewTitle">
+      <div class="p-5 sm:p-7">
+        <div class="mb-5 flex items-start justify-between gap-4">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[.16em] text-blue-800">Share your experience</p>
+            <h2 id="reviewTitle" class="mt-1 text-2xl font-black text-slate-900">Rate this job</h2>
+            <p id="reviewJobLabel" class="mt-1 text-sm text-slate-500"></p>
+          </div>
+          <button class="grid h-9 w-9 shrink-0 place-items-center rounded-full text-2xl leading-none text-slate-400 hover:bg-slate-100 hover:text-slate-700" data-close="reviewDialog" type="button" aria-label="Close dialog">&times;</button>
+        </div>
+        <div id="reviewError" class="mb-4 hidden rounded-xl border border-red-200 bg-red-50 p-3 text-sm font-medium text-red-800" role="alert"></div>
+        <form id="reviewForm" class="space-y-4">
+          <fieldset>
+            <legend class="mb-2 text-sm font-bold text-slate-700">Your rating</legend>
+            <div id="ratingStars" class="flex gap-2" role="radiogroup" aria-label="Rating from one to five stars"></div>
+          </fieldset>
+          <label class="block">
+            <span class="mb-1.5 block text-sm font-bold text-slate-700">Comment <span class="font-normal text-slate-400">(optional)</span></span>
+            <textarea id="reviewComment" rows="3" maxlength="1000" placeholder="What should other customers know?" class="w-full resize-y rounded-xl border border-slate-200 px-4 py-3"></textarea>
+          </label>
+          <button id="reviewSubmit" class="w-full rounded-xl bg-blue-800 px-4 py-3.5 text-sm font-extrabold text-white hover:bg-blue-900 disabled:cursor-wait disabled:opacity-60" type="submit">Submit review</button>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog id="profileDialog" aria-labelledby="profileTitle">
+      <div id="profileModalContent" class="p-5 sm:p-7"></div>
+    </dialog>
+
+    <div id="toast" class="pointer-events-none fixed bottom-4 left-1/2 z-50 hidden w-[calc(100%-2rem)] max-w-md -translate-x-1/2 rounded-2xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white shadow-xl" role="status" aria-live="polite"></div>
+
+    <script>
+      "use strict";
+
+      const API = "";
+      const TOKEN_KEY = "fundisafi_access_token";
+      const state = {
+        token: localStorage.getItem(TOKEN_KEY),
+        user: null,
+        skills: [],
+        fundis: [],
+        bookingProfile: null,
+        reviewJob: null,
+        reviewRating: 5,
+        registrationToken: null,
+        authPhone: "",
+        reviewedJobIds: new Set(),
+        dashboardJobs: [],
+        paymentJob: null,
+        toastTimer: null
+      };
+
+      const $ = (selector, root = document) => root.querySelector(selector);
+      const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+
+      function escapeHtml(value) {
+        return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        })[char]);
+      }
+
+      function showMessage(element, message) {
+        element.textContent = message;
+        element.classList.remove("hidden");
+      }
+
+      function hideMessage(element) {
+        element.textContent = "";
+        element.classList.add("hidden");
+      }
+
+      function toast(message) {
+        const element = $("#toast");
+        element.textContent = message;
+        element.classList.remove("hidden");
+        clearTimeout(state.toastTimer);
+        state.toastTimer = setTimeout(() => element.classList.add("hidden"), 3500);
+      }
+
+      async function apiRequest(path, options = {}) {
+        const headers = new Headers(options.headers || {});
+        if (options.body && !headers.has("Content-Type")) {
+          headers.set("Content-Type", "application/json");
+        }
+        if (state.token) headers.set("Authorization", `Bearer ${state.token}`);
+
+        let response;
+        try {
+          response = await fetch(`${API}${path}`, { ...options, headers });
+        } catch {
+          throw new Error("Could not reach FUNDISAFI. Check that the server is running.");
+        }
+
+        const contentType = response.headers.get("content-type") || "";
+        const data = contentType.includes("application/json")
+          ? await response.json()
+          : await response.text();
+
+        if (!response.ok) {
+          let message = typeof data === "object" ? data.detail : data;
+          if (Array.isArray(message)) {
+            message = message.map((item) => item.msg || "Invalid input").join(" ");
+          }
+          if (response.status === 503 && path === "/auth/send-otp") {
+            message = "SMS delivery is not configured. For local testing, set APP_ENV=development and DEBUG=true in .env, then restart the server.";
+          }
+          throw new Error(message || `Request failed (${response.status}).`);
+        }
+        return data;
+      }
+
+      function money(value) {
+        if (value === null || value === undefined || value === "") return "Rate not set";
+        return new Intl.NumberFormat("en-KE", {
+          style: "currency", currency: "KES", maximumFractionDigits: 0
+        }).format(Number(value));
+      }
+
+      function niceStatus(value) {
+        return String(value || "").replaceAll("_", " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
+      }
+
+      function verificationBadge(profile) {
+        const verificationStatus = profile.is_verified
+          ? "verified"
+          : profile.verification_status || "unverified";
+        const badges = {
+          unverified: ["Unverified", "bg-slate-100 text-slate-600 ring-slate-200"],
+          pending: ["Pending Review", "bg-amber-50 text-amber-800 ring-amber-200"],
+          verified: ["Verified Safi Fundi", "bg-sky-50 text-sky-800 ring-sky-200"],
+          rejected: ["Verification Rejected", "bg-red-50 text-red-800 ring-red-200"]
+        };
+        const [label, colors] = badges[verificationStatus] || badges.unverified;
+        const checkmark = verificationStatus === "verified" ? '<span aria-hidden="true">✓</span>' : "";
+        return `<span class="inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold ring-1 ring-inset ${colors}">${checkmark}${label}</span>`;
+      }
+
+      function statusPill(value) {
+        const colors = {
+          pending: "bg-amber-50 text-amber-800 ring-amber-200",
+          accepted: "bg-sky-50 text-sky-800 ring-sky-200",
+          in_progress: "bg-blue-50 text-blue-800 ring-blue-200",
+          completed: "bg-blue-50 text-blue-800 ring-blue-200",
+          cancelled: "bg-red-50 text-red-800 ring-red-200"
+        };
+        return `<span class="inline-flex rounded-full px-2.5 py-1 text-xs font-bold ring-1 ring-inset ${colors[value] || colors.pending}">${escapeHtml(niceStatus(value))}</span>`;
+      }
+
+      async function loadPaymentStates(jobs) {
+        const entries = await Promise.all(jobs.map(async (job) => {
+          try {
+            const payments = await apiRequest(`/payments/job/${job.id}`);
+            if (!Array.isArray(payments)) {
+              throw new Error("The payment status response was invalid.");
+            }
+            return [job.id, { payments, error: null }];
+          } catch (error) {
+            return [job.id, { payments: [], error: error.message }];
+          }
+        }));
+        return new Map(entries);
+      }
+
+      function paymentStatusPill(paymentState, role) {
+        let label;
+        let colors;
+        if (paymentState?.error) {
+          label = "Payment status unavailable";
+          colors = "bg-red-50 text-red-700 ring-red-200";
+        } else {
+          const payment = paymentState?.payments?.[0];
+          if (role === "fundi") {
+            if (payment?.status === "escrow_held") {
+              label = "Escrow Secured - Safe to Work";
+              colors = "bg-amber-50 text-amber-900 ring-amber-300";
+            } else if (payment?.status === "released") {
+              label = "Paid / Released";
+              colors = "bg-sky-50 text-sky-800 ring-sky-200";
+            } else if (payment?.status === "refunded") {
+              label = "Escrow Refunded";
+              colors = "bg-red-50 text-red-800 ring-red-200";
+            } else {
+              label = "Awaiting Customer Escrow";
+              colors = "bg-amber-50 text-amber-800 ring-amber-200";
+            }
+          } else if (payment?.status === "escrow_held") {
+            label = "Escrow Held";
+            colors = "bg-amber-50 text-amber-900 ring-amber-300";
+          } else if (payment?.status === "released") {
+            label = "Released";
+            colors = "bg-sky-50 text-sky-800 ring-sky-200";
+          } else if (payment?.status === "pending") {
+            label = "Payment Pending";
+            colors = "bg-amber-50 text-amber-900 ring-amber-300";
+          } else if (payment?.status === "refunded") {
+            label = "Refunded";
+            colors = "bg-red-50 text-red-800 ring-red-200";
+          } else {
+            label = "Unpaid";
+            colors = "bg-amber-50 text-amber-800 ring-amber-200";
+          }
+        }
+        return `<span class="inline-flex rounded-full px-2.5 py-1 text-xs font-bold ring-1 ring-inset ${colors}">${escapeHtml(label)}</span>`;
+      }
+
+      function toKenyanInternationalPhone(value) {
+        const digits = String(value || "").replace(/\D/g, "");
+        if (digits.startsWith("254") && digits.length === 12) return digits;
+        if (digits.startsWith("0") && digits.length === 10) return `254${digits.slice(1)}`;
+        if (digits.length === 9 && /^[17]/.test(digits)) return `254${digits}`;
+        return "";
+      }
+
+      function setBusy(button, busy, label) {
+        if (!button) return;
+        if (busy) {
+          button.dataset.originalLabel = button.textContent;
+          button.textContent = label || "Please wait…";
+          button.disabled = true;
+        } else {
+          button.textContent = button.dataset.originalLabel || button.textContent;
+          button.disabled = false;
+        }
+      }
+
+      function updateNavigation() {
+        const signedIn = Boolean(state.user);
+        $("#loginButton").classList.toggle("hidden", signedIn);
+        $("#accountMenu").classList.toggle("hidden", !signedIn);
+        $("#accountMenu").classList.toggle("sm:flex", signedIn);
+        $("#dashboardTab").classList.toggle("hidden", !signedIn);
+        $("#accountName").textContent = signedIn ? state.user.full_name : "";
+      }
+
+      function showView(name) {
+        const browse = name === "browse";
+        $("#browseView").classList.toggle("hidden", !browse);
+        $("#dashboardView").classList.toggle("hidden", browse);
+        $("#browseTab").className = browse
+          ? "rounded-full bg-blue-800 px-3 py-2 text-sm font-bold text-white sm:px-4"
+          : "rounded-full px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100 sm:px-4";
+        $("#dashboardTab").className = !browse
+          ? "rounded-full bg-blue-800 px-3 py-2 text-sm font-bold text-white sm:px-4"
+          : "rounded-full px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100 sm:px-4";
+        if (!browse) loadDashboard();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      async function loadSkills() {
+        const skills = await apiRequest("/skills");
+        state.skills = skills;
+        const select = $("#skillFilter");
+        select.innerHTML = '<option value="">All skills</option>' + skills
+          .map((skill) => `<option value="${skill.id}">${escapeHtml(skill.name)}</option>`)
+          .join("");
+      }
+
+      function ratingSummary(reviews) {
+        if (!reviews.length) return { average: null, count: 0 };
+        const sum = reviews.reduce((total, review) => total + Number(review.rating || 0), 0);
+        return { average: sum / reviews.length, count: reviews.length };
+      }
+
+      async function loadFundis() {
+        hideMessage($("#browseError"));
+        $("#loadingState").classList.remove("hidden");
+        $("#emptyState").classList.add("hidden");
+        $("#fundiGrid").innerHTML = "";
+        $("#searchError").classList.add("hidden");
+
+        const params = new URLSearchParams();
+        if ($("#skillFilter").value) params.set("skill_id", $("#skillFilter").value);
+        if ($("#countyFilter").value.trim()) params.set("county", $("#countyFilter").value.trim());
+        if ($("#subCountyFilter").value.trim()) params.set("sub_county", $("#subCountyFilter").value.trim());
+
+        try {
+          const profiles = await apiRequest(`/fundis${params.size ? `?${params}` : ""}`);
+          state.fundis = await Promise.all(profiles.map(async (profile) => {
+            try {
+              const reviews = await apiRequest(`/fundis/${profile.id}/reviews?limit=100`);
+              return { ...profile, ...ratingSummary(reviews) };
+            } catch {
+              return { ...profile, average: null, count: 0 };
+            }
+          }));
+          renderFundis();
+        } catch (error) {
+          showMessage($("#browseError"), error.message);
+          $("#resultsCount").textContent = "";
+        } finally {
+          $("#loadingState").classList.add("hidden");
+        }
+      }
+
+      function renderFundis() {
+        const grid = $("#fundiGrid");
+        $("#resultsCount").textContent = `${state.fundis.length} ${state.fundis.length === 1 ? "fundi" : "fundis"} found`;
+        $("#emptyState").classList.toggle("hidden", state.fundis.length !== 0);
+        grid.innerHTML = state.fundis.map((profile) => {
+          const location = [profile.sub_county, profile.county].filter(Boolean).map(escapeHtml).join(", ");
+          const skills = (profile.skills || []).slice(0, 3)
+            .map((skill) => `<span class="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">${escapeHtml(skill.name)}</span>`)
+            .join("");
+          const rating = profile.average === null
+            ? `<span class="text-xs font-medium text-slate-400">New profile</span>`
+            : `<span class="flex items-center gap-1 text-sm font-extrabold text-slate-800"><span class="text-amber-500">★</span>${profile.average.toFixed(1)} <span class="font-medium text-slate-400">(${profile.count})</span></span>`;
+          return `
+            <article class="flex h-full flex-col rounded-3xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-soft sm:p-6">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex min-w-0 items-center gap-3">
+                  <div class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-slate-100 text-lg font-black text-blue-800">${String(profile.id).padStart(2, "0")}</div>
+                  <div class="min-w-0">
+                    <h3 class="truncate text-lg font-extrabold text-slate-900">Fundi profile #${profile.id}</h3>
+                    <p class="mt-0.5 truncate text-xs font-medium text-slate-500">${location || "Location not provided"}</p>
+                  </div>
+                </div>
+                ${verificationBadge(profile)}
+              </div>
+              <div class="mt-4 flex items-center justify-between gap-3">
+                ${rating}
+                <span class="text-sm font-extrabold text-slate-900">${escapeHtml(money(profile.hourly_rate))}<span class="font-medium text-slate-400"> / hr</span></span>
+              </div>
+              <p class="mt-4 min-h-[3.75rem] text-sm leading-6 text-slate-600 line-clamp-3">${escapeHtml(profile.bio || "This fundi has not added a profile description yet.")}</p>
+              <div class="mt-4 flex min-h-7 flex-wrap gap-1.5">${skills || '<span class="text-xs text-slate-400">No skills listed</span>'}</div>
+              <div class="mt-auto grid grid-cols-2 gap-2 pt-5">
+                <button class="rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50" data-action="view-profile" data-id="${profile.id}" type="button">View details</button>
+                <button class="rounded-xl bg-blue-800 px-3 py-2.5 text-sm font-bold text-white hover:bg-blue-900" data-action="book-fundi" data-id="${profile.id}" type="button">Request fundi</button>
+              </div>
+            </article>`;
+        }).join("");
+      }
+
+      async function fetchProfile(profileId) {
+        return apiRequest(`/fundis/${profileId}`);
+      }
+
+      async function openProfile(profileId) {
+        const content = $("#profileModalContent");
+        content.innerHTML = '<div class="py-12 text-center text-sm font-semibold text-slate-500">Loading profile…</div>';
+        $("#profileDialog").showModal();
+        try {
+          const profile = await fetchProfile(profileId);
+          const reviews = await apiRequest(`/fundis/${profileId}/reviews?limit=100`).catch(() => []);
+          const rating = ratingSummary(reviews);
+          const skills = (profile.skills || []).map((skill) =>
+            `<span class="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-blue-800">${escapeHtml(skill.name)}</span>`
+          ).join("");
+          content.innerHTML = `
+            <div class="mb-5 flex items-start justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <div class="grid h-14 w-14 place-items-center rounded-2xl bg-slate-100 text-xl font-black text-blue-800">${String(profile.id).padStart(2, "0")}</div>
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-[.16em] text-blue-800">Fundi profile</p>
+                  <h2 id="profileTitle" class="text-xl font-black text-slate-900">Profile #${profile.id}</h2>
+                </div>
+              </div>
+              <button class="grid h-9 w-9 shrink-0 place-items-center rounded-full text-2xl leading-none text-slate-400 hover:bg-slate-100" data-close="profileDialog" type="button" aria-label="Close">&times;</button>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-slate-50 p-4">
+              <span class="text-sm font-semibold text-slate-600">${escapeHtml([profile.sub_county, profile.county].filter(Boolean).join(", ") || "Location not provided")}</span>
+              <span class="text-sm font-extrabold text-slate-900">${escapeHtml(money(profile.hourly_rate))}<span class="font-medium text-slate-400"> / hr</span></span>
+            </div>
+            <div class="mt-4 flex flex-wrap items-center gap-3">
+              ${verificationBadge(profile)}
+              <span class="text-sm font-bold text-slate-700">${rating.average === null ? "No reviews yet" : `★ ${rating.average.toFixed(1)} (${rating.count} reviews)`}</span>
+              <span class="text-sm text-slate-500">${Number(profile.experience_years || 0)} years’ experience</span>
+            </div>
+            <h3 class="mt-6 text-sm font-extrabold text-slate-800">About</h3>
+            <p class="mt-2 whitespace-pre-wrap text-sm leading-6 text-slate-600">${escapeHtml(profile.bio || "No profile description has been added yet.")}</p>
+            <h3 class="mt-6 text-sm font-extrabold text-slate-800">Skills</h3>
+            <div class="mt-2 flex flex-wrap gap-2">${skills || '<span class="text-sm text-slate-400">No skills listed</span>'}</div>
+            <button class="mt-7 w-full rounded-xl bg-blue-800 px-4 py-3.5 text-sm font-extrabold text-white hover:bg-blue-900" data-action="book-fundi" data-id="${profile.id}" type="button">Request this fundi</button>`;
+        } catch (error) {
+          content.innerHTML = `
+            <div class="flex items-center justify-between gap-4">
+              <h2 id="profileTitle" class="text-xl font-black text-slate-900">Profile unavailable</h2>
+              <button class="grid h-9 w-9 place-items-center rounded-full text-2xl text-slate-400 hover:bg-slate-100" data-close="profileDialog" type="button" aria-label="Close">&times;</button>
+            </div>
+            <p class="mt-4 text-sm text-red-700">${escapeHtml(error.message)}</p>`;
+        }
+      }
+
+      function openAuth() {
+        hideMessage($("#authError"));
+        state.registrationToken = null;
+        state.authPhone = "";
+        $("#phoneForm").classList.remove("hidden");
+        $("#otpForm").classList.add("hidden");
+        $("#registerForm").classList.add("hidden");
+        $("#authPhone").value = "";
+        $("#otpCode").value = "";
+        $("#authDialog").showModal();
+      }
+
+      async function completeSignIn(accessToken) {
+        state.token = accessToken;
+        localStorage.setItem(TOKEN_KEY, accessToken);
+        try {
+          state.user = await apiRequest("/auth/me");
+        } catch (error) {
+          state.token = null;
+          state.user = null;
+          localStorage.removeItem(TOKEN_KEY);
+          throw error;
+        }
+        updateNavigation();
+        $("#authDialog").close();
+        toast(`Welcome, ${state.user.full_name}.`);
+        if (state.bookingProfile) {
+          const profile = state.bookingProfile;
+          state.bookingProfile = null;
+          openBooking(profile);
+        }
+      }
+
+      function openBooking(profile) {
+        if (!state.user) {
+          state.bookingProfile = profile;
+          openAuth();
+          toast("Sign in as a customer to request this fundi.");
+          return;
+        }
+        if (state.user.role !== "customer") {
+          toast("Only customer accounts can request a fundi.");
+          return;
+        }
+        state.bookingProfile = profile;
+        $("#bookingFundiName").textContent = `Requesting Fundi profile #${profile.id}`;
+        $("#jobCounty").value = profile.county || state.user.county || "";
+        $("#jobSubCounty").value = profile.sub_county || state.user.sub_county || "";
+        hideMessage($("#bookingError"));
+        $("#bookingDialog").showModal();
+      }
+
+      function openPaymentDialog(job) {
+        state.paymentJob = job;
+        $("#paymentJobLabel").textContent = job.title;
+        $("#paymentAmount").textContent = `Job budget: ${money(job.budget)}`;
+        $("#paymentPhone").value = toKenyanInternationalPhone(state.user?.phone);
+        hideMessage($("#paymentError"));
+        $("#paymentDialog").showModal();
+      }
+
+      async function loadSession() {
+        if (!state.token) {
+          updateNavigation();
+          return;
+        }
+        try {
+          state.user = await apiRequest("/auth/me");
+        } catch {
+          state.token = null;
+          state.user = null;
+          localStorage.removeItem(TOKEN_KEY);
+        }
+        updateNavigation();
+      }
+
+      async function loadDashboard() {
+        const content = $("#dashboardContent");
+        const errorBox = $("#dashboardError");
+        hideMessage(errorBox);
+        if (!state.user) {
+          content.innerHTML = '<div class="rounded-3xl border border-slate-200 bg-white p-8 text-center"><h2 class="text-xl font-black">Sign in to see your dashboard</h2><p class="mt-2 text-sm text-slate-500">Your requests, services, and reviews will show up here.</p><button class="mt-5 rounded-xl bg-blue-800 px-5 py-3 text-sm font-bold text-white hover:bg-blue-900" data-action="open-auth" type="button">Sign in</button></div>';
+          return;
+        }
+        $("#dashboardSubtitle").textContent = `Signed in as ${state.user.full_name} · ${niceStatus(state.user.role)}`;
+        content.innerHTML = '<div class="rounded-3xl bg-white p-8 text-center text-sm font-semibold text-slate-500 shadow-sm">Loading your dashboard…</div>';
+        try {
+          if (state.user.role !== "customer" && state.user.role !== "fundi") {
+            throw new Error("This dashboard is available to customer and fundi accounts.");
+          }
+          const jobs = await apiRequest("/jobs/me");
+          state.dashboardJobs = jobs;
+          if (state.user.role === "fundi") {
+            await renderFundiDashboard(jobs);
+          } else {
+            await renderCustomerDashboard(jobs);
+          }
+        } catch (error) {
+          content.innerHTML = "";
+          showMessage(errorBox, error.message);
+        }
+      }
+
+      async function renderCustomerDashboard(jobs) {
+        const paymentStates = await loadPaymentStates(jobs);
+        const completedJobIds = jobs.filter((job) => job.status === "completed").map((job) => job.id);
+        const reviewed = new Set();
+        const fundiIds = [...new Set(jobs.filter((job) => job.status === "completed").map((job) => job.fundi_profile_id))];
+        await Promise.all(fundiIds.map(async (id) => {
+          try {
+            const reviews = await apiRequest(`/fundis/${id}/reviews?limit=100`);
+            reviews.forEach((review) => reviewed.add(review.job_request_id));
+          } catch {
+            completedJobIds.forEach((jobId) => reviewed.add(jobId));
+          }
+        }));
+        state.reviewedJobIds = reviewed;
+        $("#dashboardContent").innerHTML = `
+          <div class="mb-5 grid gap-3 sm:grid-cols-3">
+            <div class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-xs font-bold uppercase tracking-wide text-slate-400">Total requests</p><p class="mt-1 text-2xl font-black text-slate-900">${jobs.length}</p></div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-xs font-bold uppercase tracking-wide text-slate-400">In progress</p><p class="mt-1 text-2xl font-black text-slate-900">${jobs.filter((job) => job.status === "in_progress").length}</p></div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-4"><p class="text-xs font-bold uppercase tracking-wide text-slate-400">Completed</p><p class="mt-1 text-2xl font-black text-slate-900">${jobs.filter((job) => job.status === "completed").length}</p></div>
+          </div>
+          <div class="mb-4 flex items-center justify-between gap-3"><h2 class="text-xl font-black text-slate-900">Your job requests</h2><button class="rounded-xl bg-blue-800 px-4 py-2.5 text-sm font-bold text-white hover:bg-blue-900" data-action="browse" type="button">Find a fundi</button></div>
+          ${jobs.length ? `<div class="grid gap-3">${jobs.map((job) => renderCustomerJob(job, paymentStates.get(job.id))).join("")}</div>` : '<div class="rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center"><p class="font-extrabold text-slate-800">No job requests yet</p><p class="mt-2 text-sm text-slate-500">Browse local fundis and request your first service.</p><button class="mt-5 rounded-xl bg-blue-800 px-5 py-3 text-sm font-bold text-white hover:bg-blue-900" data-action="browse" type="button">Browse fundis</button></div>'}`;
+      }
+
+      function renderCustomerJob(job, paymentState) {
+        const payment = paymentState?.payments?.[0];
+        const canCancel = job.status === "pending";
+        const canReview = job.status === "completed" && !state.reviewedJobIds.has(job.id);
+        const canPay = job.status === "accepted"
+          && !paymentState?.error
+          && (!payment || payment.status === "failed");
+        const canSimulateConfirm = payment?.status === "pending";
+        const canRelease = job.status === "completed" && payment?.status === "escrow_held";
+        return `
+          <article class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div class="min-w-0"><h3 class="truncate font-extrabold text-slate-900">${escapeHtml(job.title)}</h3><p class="mt-1 text-xs text-slate-500">Fundi profile #${job.fundi_profile_id} · ${escapeHtml([job.sub_county, job.county].filter(Boolean).join(", ") || "Location not set")}</p></div>
+              <div class="flex flex-wrap gap-2">${statusPill(job.status)}${paymentStatusPill(paymentState, "customer")}</div>
+            </div>
+            <p class="mt-3 whitespace-pre-wrap text-sm leading-6 text-slate-600">${escapeHtml(job.description)}</p>
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-3">
+              <span class="text-sm font-bold text-slate-900">${job.budget ? escapeHtml(money(job.budget)) : "No budget set"}</span>
+              <div class="flex flex-wrap gap-2">
+                ${canCancel ? `<button class="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50" data-action="update-job-status" data-id="${job.id}" data-status="cancelled" type="button">Cancel request</button>` : ""}
+                ${canReview ? `<button class="rounded-lg bg-amber-500 px-3 py-2 text-xs font-extrabold text-amber-950 hover:bg-amber-600" data-action="review-job" data-id="${job.id}" type="button">Leave a review</button>` : ""}
+                ${canPay ? `<button class="rounded-lg bg-amber-500 px-3 py-2 text-xs font-extrabold text-amber-950 hover:bg-amber-600" data-action="pay-job" data-id="${job.id}" type="button">Pay via M-Pesa (Escrow)</button>` : ""}
+                ${canSimulateConfirm ? `<button class="rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-xs font-bold text-sky-800 hover:bg-sky-100" data-action="simulate-payment" data-id="${payment.id}" type="button">Simulate M-Pesa PIN Confirm</button>` : ""}
+                ${canRelease ? `<button class="rounded-lg bg-blue-800 px-3 py-2 text-xs font-bold text-white hover:bg-blue-900" data-action="release-payment" data-id="${payment.id}" type="button">Release Payment to Fundi</button>` : ""}
+              </div>
+            </div>
+          </article>`;
+      }
+
+      function renderFundiVerificationPanel(profile) {
+        const verificationStatus = profile.is_verified
+          ? "verified"
+          : profile.verification_status || "unverified";
+        let content;
+        if (verificationStatus === "verified") {
+          content = '<p class="mt-4 rounded-xl border border-sky-200 bg-sky-50 p-4 text-sm leading-6 text-sky-900">Your identity and trade details have been reviewed. The verified badge is visible to customers.</p>';
+        } else if (verificationStatus === "pending") {
+          content = '<p class="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm leading-6 text-amber-950">Your request is under review. You can continue using your dashboard while an admin reviews your details.</p>';
+        } else {
+          const rejectionNote = verificationStatus === "rejected"
+            ? '<p class="mb-4 rounded-xl border border-red-100 bg-red-50 p-3 text-sm text-red-800">Your previous request was not approved. Review your details and submit again.</p>'
+            : "";
+          content = `
+            ${rejectionNote}
+            <div id="verificationError" class="mb-4 hidden rounded-xl border border-red-200 bg-red-50 p-3 text-sm font-medium text-red-800" role="alert"></div>
+            <form id="verificationRequestForm" class="grid gap-4 sm:grid-cols-2">
+              <label>
+                <span class="mb-1.5 block text-sm font-bold text-slate-700">National ID number</span>
+                <input name="national_id_number" type="text" inputmode="numeric" autocomplete="off" minlength="6" maxlength="20" pattern="[0-9]{6,20}" required placeholder="Enter digits only" class="w-full rounded-xl border border-slate-200 px-4 py-3">
+              </label>
+              <label>
+                <span class="mb-1.5 block text-sm font-bold text-slate-700">Trade certificate or portfolio link</span>
+                <input name="certificate_url" type="url" required placeholder="https://example.com/your-work" class="w-full rounded-xl border border-slate-200 px-4 py-3">
+              </label>
+              <div class="sm:col-span-2">
+                <p class="mb-3 text-xs leading-5 text-slate-500">Your National ID is private and only available to verification administrators.</p>
+                <button class="rounded-xl bg-blue-800 px-5 py-3 text-sm font-extrabold text-white hover:bg-blue-900 disabled:cursor-wait disabled:opacity-60" type="submit">Submit for verification</button>
+              </div>
+            </form>`;
+        }
+
+        return `
+          <section class="mb-8 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div><p class="text-xs font-bold uppercase tracking-[.16em] text-blue-800">Build customer trust</p><h2 class="mt-1 text-xl font-black text-slate-900">Identity &amp; skill verification</h2></div>
+              ${verificationBadge(profile)}
+            </div>
+            ${content}
+          </section>`;
+      }
+
+      async function renderFundiDashboard(jobs) {
+        const paymentStates = await loadPaymentStates(jobs);
+        const profile = await apiRequest("/fundis/profile/me");
+        const selected = new Set((profile.skills || []).map((skill) => skill.id));
+        $("#dashboardContent").innerHTML = `
+          <section class="mb-8 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+            <div class="mb-5 flex flex-wrap items-start justify-between gap-3"><div><p class="text-xs font-bold uppercase tracking-[.16em] text-blue-800">Your public listing</p><h2 class="mt-1 text-xl font-black text-slate-900">Edit your profile</h2></div>${verificationBadge(profile)}</div>
+            <div id="profileError" class="mb-4 hidden rounded-xl border border-red-200 bg-red-50 p-3 text-sm font-medium text-red-800" role="alert"></div>
+            <form id="fundiProfileForm" class="grid gap-4 sm:grid-cols-2">
+              <label class="sm:col-span-2"><span class="mb-1.5 block text-sm font-bold text-slate-700">Short bio</span><textarea name="bio" maxlength="1000" rows="3" class="w-full rounded-xl border border-slate-200 px-4 py-3">${escapeHtml(profile.bio || "")}</textarea></label>
+              <label><span class="mb-1.5 block text-sm font-bold text-slate-700">Years of experience</span><input name="experience_years" type="number" min="0" value="${Number(profile.experience_years || 0)}" class="w-full rounded-xl border border-slate-200 px-4 py-3"></label>
+              <label><span class="mb-1.5 block text-sm font-bold text-slate-700">Hourly rate (KES)</span><input name="hourly_rate" type="number" min="0" step="0.01" value="${profile.hourly_rate ?? ""}" class="w-full rounded-xl border border-slate-200 px-4 py-3"></label>
+              <label><span class="mb-1.5 block text-sm font-bold text-slate-700">County</span><input name="county" list="countyOptions" maxlength="100" value="${escapeHtml(profile.county || "")}" class="w-full rounded-xl border border-slate-200 px-4 py-3"></label>
+              <label><span class="mb-1.5 block text-sm font-bold text-slate-700">Sub-county</span><input name="sub_county" maxlength="100" value="${escapeHtml(profile.sub_county || "")}" class="w-full rounded-xl border border-slate-200 px-4 py-3"></label>
+              <fieldset class="sm:col-span-2"><legend class="mb-2 text-sm font-bold text-slate-700">Services you offer</legend><div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">${state.skills.map((skill) => `<label class="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-medium text-slate-700"><input class="h-4 w-4 accent-blue-800" type="checkbox" name="skill_ids" value="${skill.id}" ${selected.has(skill.id) ? "checked" : ""}><span>${escapeHtml(skill.name)}</span></label>`).join("")}</div></fieldset>
+              <div class="sm:col-span-2"><button id="saveProfileButton" class="rounded-xl bg-blue-800 px-5 py-3 text-sm font-extrabold text-white hover:bg-blue-900 disabled:cursor-wait disabled:opacity-60" type="submit">Save profile</button></div>
+            </form>
+          </section>
+          ${renderFundiVerificationPanel(profile)}
+          <div class="mb-4 flex items-center justify-between gap-3"><h2 class="text-xl font-black text-slate-900">Incoming job requests</h2><span class="text-sm font-medium text-slate-500">${jobs.length} total</span></div>
+          ${jobs.length ? `<div class="grid gap-3">${jobs.map((job) => renderFundiJob(job, paymentStates.get(job.id))).join("")}</div>` : '<div class="rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center"><p class="font-extrabold text-slate-800">No requests yet</p><p class="mt-2 text-sm text-slate-500">Keep your profile up to date so customers can find you.</p></div>'}`;
+      }
+
+      function renderFundiJob(job, paymentState) {
+        let actions = "";
+        if (job.status === "pending") {
+          actions = `<button class="rounded-lg bg-blue-800 px-3 py-2 text-xs font-bold text-white hover:bg-blue-900" data-action="update-job-status" data-id="${job.id}" data-status="accepted" type="button">Accept</button><button class="rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-red-700 hover:bg-red-50" data-action="update-job-status" data-id="${job.id}" data-status="cancelled" type="button">Reject</button>`;
+        } else if (job.status === "accepted") {
+          actions = `<button class="rounded-lg bg-blue-800 px-3 py-2 text-xs font-bold text-white hover:bg-blue-900" data-action="update-job-status" data-id="${job.id}" data-status="in_progress" type="button">Start job</button><button class="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-bold text-blue-800 hover:bg-blue-100" data-action="update-job-status" data-id="${job.id}" data-status="completed" type="button">Mark complete</button>`;
+        } else if (job.status === "in_progress") {
+          actions = `<button class="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-bold text-blue-800 hover:bg-blue-100" data-action="update-job-status" data-id="${job.id}" data-status="completed" type="button">Mark complete</button>`;
+        }
+        return `
+          <article class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+            <div class="flex flex-wrap items-start justify-between gap-3"><div class="min-w-0"><h3 class="truncate font-extrabold text-slate-900">${escapeHtml(job.title)}</h3><p class="mt-1 text-xs text-slate-500">Customer #${job.customer_id} · ${escapeHtml([job.sub_county, job.county].filter(Boolean).join(", ") || "Location not set")}</p></div><div class="flex flex-wrap gap-2">${statusPill(job.status)}${paymentStatusPill(paymentState, "fundi")}</div></div>
+            <p class="mt-3 whitespace-pre-wrap text-sm leading-6 text-slate-600">${escapeHtml(job.description)}</p>
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 pt-3"><span class="text-sm font-bold text-slate-900">${job.budget ? escapeHtml(money(job.budget)) : "No budget set"}</span><div class="flex flex-wrap gap-2">${actions}</div></div>
+          </article>`;
+      }
+
+      async function updateJobStatus(jobId, nextStatus, button) {
+        setBusy(button, true, "Updating…");
+        try {
+          await apiRequest(`/jobs/${jobId}/status`, {
+            method: "PATCH",
+            body: JSON.stringify({ status: nextStatus })
+          });
+          toast(`Request updated: ${niceStatus(nextStatus)}.`);
+          await loadDashboard();
+        } catch (error) {
+          toast(error.message);
+          setBusy(button, false);
+        }
+      }
+
+      async function handleVerificationRequest(event) {
+        event.preventDefault();
+        const form = event.target;
+        const errorBox = $("#verificationError");
+        const button = $('button[type="submit"]', form);
+        hideMessage(errorBox);
+        setBusy(button, true, "Submitting…");
+        try {
+          const formData = new FormData(form);
+          await apiRequest("/fundis/profile/verify-request", {
+            method: "POST",
+            body: JSON.stringify({
+              national_id_number: String(formData.get("national_id_number")).trim(),
+              certificate_url: String(formData.get("certificate_url")).trim()
+            })
+          });
+          toast("Verification request submitted for review.");
+          await loadDashboard();
+        } catch (error) {
+          showMessage(errorBox, error.message);
+        } finally {
+          setBusy(button, false);
+        }
+      }
+
+      function openReview(job) {
+        state.reviewJob = job;
+        state.reviewRating = 5;
+        $("#reviewJobLabel").textContent = `${job.title} · Fundi profile #${job.fundi_profile_id}`;
+        $("#reviewComment").value = "";
+        hideMessage($("#reviewError"));
+        renderRatingStars();
+        $("#reviewDialog").showModal();
+      }
+
+      function renderRatingStars() {
+        $("#ratingStars").innerHTML = [1, 2, 3, 4, 5].map((rating) => `
+          <button class="star-button rounded-lg p-1 text-3xl ${rating <= state.reviewRating ? "text-amber-400" : "text-slate-300"}" type="button" role="radio" aria-checked="${rating === state.reviewRating}" aria-label="${rating} ${rating === 1 ? "star" : "stars"}" data-action="set-rating" data-rating="${rating}">★</button>`
+        ).join("");
+      }
+
+      async function handleLogin() {
+        const phone = $("#authPhone").value.trim();
+        if (!phone) {
+          showMessage($("#authError"), "Enter your phone number to continue.");
+          return;
+        }
+        hideMessage($("#authError"));
+        const button = $("#sendOtpButton");
+        setBusy(button, true, "Sending code…");
+        try {
+          const result = await apiRequest("/auth/send-otp", {
+            method: "POST",
+            body: JSON.stringify({ phone })
+          });
+          state.authPhone = phone;
+          $("#otpPhoneLabel").textContent = phone;
+          $("#phoneForm").classList.add("hidden");
+          $("#otpForm").classList.remove("hidden");
+          if (result.development_otp) {
+            $("#devCodeHint").textContent = `Local development code: ${result.development_otp}`;
+            $("#devCodeHint").classList.remove("hidden");
+            $("#otpCode").value = result.development_otp;
+          } else {
+            $("#devCodeHint").classList.add("hidden");
+          }
+          $("#otpCode").focus();
+        } catch (error) {
+          showMessage($("#authError"), error.message);
+        } finally {
+          setBusy(button, false);
+        }
+      }
+
+      async function handleVerifyOtp() {
+        hideMessage($("#authError"));
+        const button = $("#verifyOtpButton");
+        setBusy(button, true, "Verifying…");
+        try {
+          const result = await apiRequest("/auth/verify-otp", {
+            method: "POST",
+            body: JSON.stringify({ phone: state.authPhone, code: $("#otpCode").value.trim() })
+          });
+          if (result.requires_registration) {
+            state.registrationToken = result.registration_token;
+            $("#otpForm").classList.add("hidden");
+            $("#registerForm").classList.remove("hidden");
+            $("#registerForm").dataset.phone = state.authPhone;
+            $("#registerName").focus();
+          } else if (result.access_token) {
+            await completeSignIn(result.access_token);
+          } else {
+            throw new Error("Authentication response did not include an access token.");
+          }
+        } catch (error) {
+          showMessage($("#authError"), error.message);
+        } finally {
+          setBusy(button, false);
+        }
+      }
+
+      async function handleRegister() {
+        hideMessage($("#authError"));
+        const button = $("#registerButton");
+        setBusy(button, true, "Creating account…");
+        try {
+          const result = await apiRequest("/auth/register", {
+            method: "POST",
+            body: JSON.stringify({
+              phone: $("#registerForm").dataset.phone,
+              registration_token: state.registrationToken,
+              full_name: $("#registerName").value.trim(),
+              role: $("#registerRole").value,
+              county: $("#registerCounty").value.trim() || null,
+              sub_county: $("#registerSubCounty").value.trim() || null
+            })
+          });
+          await completeSignIn(result.access_token);
+        } catch (error) {
+          showMessage($("#authError"), error.message);
+        } finally {
+          setBusy(button, false);
+        }
+      }
+
+      async function handleBooking() {
+        hideMessage($("#bookingError"));
+        if (!state.bookingProfile || !state.user) return;
+        const button = $("#bookSubmit");
+        setBusy(button, true, "Sending request…");
+        try {
+          const budgetValue = $("#jobBudget").value.trim();
+          await apiRequest("/jobs", {
+            method: "POST",
+            body: JSON.stringify({
+              customer_id: state.user.id,
+              fundi_profile_id: state.bookingProfile.id,
+              title: $("#jobTitle").value.trim(),
+              description: $("#jobDescription").value.trim(),
+              county: $("#jobCounty").value.trim() || null,
+              sub_county: $("#jobSubCounty").value.trim() || null,
+              budget: budgetValue ? Number(budgetValue) : null
+            })
+          });
+          $("#bookingDialog").close();
+          $("#bookingForm").reset();
+          toast("Your request has been sent to the fundi.");
+          state.bookingProfile = null;
+          showView("dashboard");
+        } catch (error) {
+          showMessage($("#bookingError"), error.message);
+        } finally {
+          setBusy(button, false);
+        }
+      }
+
+      async function handleProfileSave(event) {
+        event.preventDefault();
+        hideMessage($("#profileError"));
+        const form = event.target;
+        const formData = new FormData(form);
+        const rate = String(formData.get("hourly_rate") || "").trim();
+        const button = $("#saveProfileButton");
+        setBusy(button, true, "Saving…");
+        try {
+          await apiRequest("/fundis/profile/me", {
+            method: "PATCH",
+            body: JSON.stringify({
+              bio: String(formData.get("bio") || "").trim() || null,
+              experience_years: Number(formData.get("experience_years") || 0),
+              hourly_rate: rate ? Number(rate) : null,
+              county: String(formData.get("county") || "").trim() || null,
+              sub_county: String(formData.get("sub_county") || "").trim() || null,
+              skill_ids: formData.getAll("skill_ids").map(Number)
+            })
+          });
+          toast("Your profile has been updated.");
+          await loadDashboard();
+        } catch (error) {
+          showMessage($("#profileError"), error.message);
+        } finally {
+          setBusy(button, false);
+        }
+      }
+
+      async function handlePaymentSubmit(event) {
+        event.preventDefault();
+        hideMessage($("#paymentError"));
+        if (!state.paymentJob || !state.user) return;
+        const button = $("#paymentSubmit");
+        setBusy(button, true, "Starting M-Pesa prompt…");
+        try {
+          const result = await apiRequest("/payments/stk-push", {
+            method: "POST",
+            body: JSON.stringify({
+              job_id: state.paymentJob.id,
+              phone_number: $("#paymentPhone").value.trim()
+            })
+          });
+          $("#paymentDialog").close();
+          toast(result.customer_message || "Check your phone for the M-Pesa prompt.");
+          state.paymentJob = null;
+          await loadDashboard();
+        } catch (error) {
+          showMessage($("#paymentError"), error.message);
+        } finally {
+          setBusy(button, false);
+        }
+      }
+
+      async function simulatePaymentConfirm(paymentId, button) {
+        setBusy(button, true, "Confirming…");
+        try {
+          await apiRequest(`/payments/${paymentId}/simulate-confirm`, {
+            method: "POST"
+          });
+          toast("Mock M-Pesa PIN confirmation recorded.");
+          await loadDashboard();
+        } catch (error) {
+          toast(error.message);
+          setBusy(button, false);
+        }
+      }
+
+      async function releasePayment(paymentId, button) {
+        setBusy(button, true, "Releasing…");
+        try {
+          await apiRequest(`/payments/${paymentId}/release`, {
+            method: "POST"
+          });
+          toast("Payment status marked as released.");
+          await loadDashboard();
+        } catch (error) {
+          toast(error.message);
+          setBusy(button, false);
+        }
+      }
+
+      async function handleReviewSubmit() {
+        if (!state.reviewJob) return;
+        hideMessage($("#reviewError"));
+        const button = $("#reviewSubmit");
+        setBusy(button, true, "Submitting…");
+        try {
+          await apiRequest("/reviews", {
+            method: "POST",
+            body: JSON.stringify({
+              job_request_id: state.reviewJob.id,
+              customer_id: state.user.id,
+              fundi_profile_id: state.reviewJob.fundi_profile_id,
+              rating: state.reviewRating,
+              comment: $("#reviewComment").value.trim() || null
+            })
+          });
+          $("#reviewDialog").close();
+          toast("Thank you for sharing your review.");
+          await loadDashboard();
+        } catch (error) {
+          showMessage($("#reviewError"), error.message);
+        } finally {
+          setBusy(button, false);
+        }
+      }
+
+      function logout() {
+        state.token = null;
+        state.user = null;
+        state.dashboardJobs = [];
+        state.paymentJob = null;
+        localStorage.removeItem(TOKEN_KEY);
+        updateNavigation();
+        showView("browse");
+        toast("You have signed out.");
+      }
+
+      document.addEventListener("click", async (event) => {
+        const closeButton = event.target.closest("[data-close]");
+        if (closeButton) {
+          const dialog = document.getElementById(closeButton.dataset.close);
+          if (dialog?.open) dialog.close();
+          return;
+        }
+        const button = event.target.closest("[data-action]");
+        if (!button) return;
+        const action = button.dataset.action;
+        if (action === "open-auth") openAuth();
+        if (action === "browse") showView("browse");
+        if (action === "view-profile") {
+          const profile = state.fundis.find((item) => item.id === Number(button.dataset.id));
+          if (profile) await openProfile(profile.id);
+        }
+        if (action === "book-fundi") {
+          const profile = state.fundis.find((item) => item.id === Number(button.dataset.id))
+            || await fetchProfile(Number(button.dataset.id)).catch(() => null);
+          if (profile) {
+            if ($("#profileDialog").open) $("#profileDialog").close();
+            openBooking(profile);
+          } else {
+            toast("Could not load this fundi profile. Please try again.");
+          }
+        }
+        if (action === "update-job-status") {
+          await updateJobStatus(Number(button.dataset.id), button.dataset.status, button);
+        }
+        if (action === "pay-job") {
+          const job = state.dashboardJobs.find((item) => item.id === Number(button.dataset.id));
+          if (job) openPaymentDialog(job);
+        }
+        if (action === "simulate-payment") {
+          await simulatePaymentConfirm(Number(button.dataset.id), button);
+        }
+        if (action === "release-payment") {
+          await releasePayment(Number(button.dataset.id), button);
+        }
+        if (action === "review-job") {
+          const jobs = await apiRequest("/jobs/me").catch(() => []);
+          const job = jobs.find((item) => item.id === Number(button.dataset.id));
+          if (job) openReview(job);
+        }
+        if (action === "set-rating") {
+          state.reviewRating = Number(button.dataset.rating);
+          renderRatingStars();
+        }
+      });
+
+      $("#loginButton").addEventListener("click", openAuth);
+      $("#logoutButton").addEventListener("click", logout);
+      $("#browseTab").addEventListener("click", () => showView("browse"));
+      $("#dashboardTab").addEventListener("click", () => showView("dashboard"));
+      $("#refreshDashboard").addEventListener("click", loadDashboard);
+      $("#clearSearch").addEventListener("click", () => {
+        $("#skillFilter").value = "";
+        $("#countyFilter").value = "";
+        $("#subCountyFilter").value = "";
+        loadFundis();
+      });
+      $("#searchForm").addEventListener("submit", (event) => {
+        event.preventDefault();
+        loadFundis();
+      });
+      $("#phoneForm").addEventListener("submit", (event) => {
+        event.preventDefault();
+        handleLogin();
+      });
+      $("#otpForm").addEventListener("submit", (event) => {
+        event.preventDefault();
+        handleVerifyOtp();
+      });
+      $("#registerForm").addEventListener("submit", (event) => {
+        event.preventDefault();
+        handleRegister();
+      });
+      $("#backToPhone").addEventListener("click", () => {
+        hideMessage($("#authError"));
+        $("#otpForm").classList.add("hidden");
+        $("#phoneForm").classList.remove("hidden");
+      });
+      $("#bookingForm").addEventListener("submit", (event) => {
+        event.preventDefault();
+        handleBooking();
+      });
+      $("#paymentForm").addEventListener("submit", handlePaymentSubmit);
+      $("#reviewForm").addEventListener("submit", (event) => {
+        event.preventDefault();
+        handleReviewSubmit();
+      });
+      $("#profileDialog").addEventListener("submit", (event) => {
+        if (event.target.id === "fundiProfileForm") handleProfileSave(event);
+      });
+      $("#dashboardContent").addEventListener("submit", (event) => {
+        if (event.target.id === "fundiProfileForm") handleProfileSave(event);
+        if (event.target.id === "verificationRequestForm") handleVerificationRequest(event);
+      });
+
+      async function init() {
+        await loadSession();
+        try {
+          await loadSkills();
+          await loadFundis();
+        } catch (error) {
+          showMessage($("#browseError"), error.message);
+          $("#loadingState").classList.add("hidden");
+        }
+      }
+
+      init();
+    </script>
+  </body>
+</html>

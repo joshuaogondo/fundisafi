@@ -1,0 +1,47 @@
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+
+# Python environments and generated files
+.venv/
+venv/
+env/
+**/.venv/
+**/venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# Local databases, database exports, and database runtime files
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.dump
+*.backup
+*.bak
+pgdata/
+postgres-data/
+.postgres-data/
+data/*.db
+data/*.sqlite*
+
+# Logs and test/build artifacts
+*.log
+*.log.*
+logs/
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# Frontend dependencies and OS/editor artifacts
+node_modules/
+.DS_Store
+Thumbs.db

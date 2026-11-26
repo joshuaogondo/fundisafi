@@ -1,0 +1,45 @@
+services:
+  - type: web
+    name: fundisafi-api
+    runtime: docker
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    preDeployCommand: python -m app.migrate
+    envVars:
+      - key: APP_NAME
+        value: FUNDISAFI
+      - key: APP_ENV
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: fundisafi-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: AT_USSD_CALLBACK_TOKEN
+        generateValue: true
+      - key: MPESA_ENV
+        value: sandbox
+      - key: MPESA_CONSUMER_KEY
+        sync: false
+      - key: MPESA_CONSUMER_SECRET
+        sync: false
+      - key: MPESA_SHORTCODE
+        sync: false
+      - key: MPESA_PASSKEY
+        sync: false
+      - key: MPESA_CALLBACK_URL
+        value: https://fundisafi-api.onrender.com/payments/callback
+      - key: MPESA_CALLBACK_TOKEN
+        generateValue: true
+
+databases:
+  - name: fundisafi-db
+    databaseName: fundisafi
+    user: fundisafi
+    region: frankfurt
+    ipAllowList: []
